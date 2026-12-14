@@ -4,8 +4,8 @@
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uPreviewShare)](https://www.nuget.org/packages/uPreviewShare)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-3544B1?logo=umbraco)](https://marketplace.umbraco.com/package/upreviewshare)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/ShekharTarare/uPreviewShare/blob/main/LICENSE)
-[![Umbraco 17+](https://img.shields.io/badge/Umbraco-17%2B-orange)](https://umbraco.com)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-purple)](https://dotnet.microsoft.com)
+[![Umbraco 17–19](https://img.shields.io/badge/Umbraco-17%20%7C%2018%20%7C%2019-orange)](https://umbraco.com)
+[![.NET 10 | 11](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-purple)](https://dotnet.microsoft.com)
 
 ![uPreviewShare Logo](https://raw.githubusercontent.com/ShekharTarare/uPreviewShare/main/src/uPreviewShare/icon.png)
 
@@ -46,21 +46,28 @@ Securely share unpublished draft content with external stakeholders — clients,
 
 ### Version Compatibility
 
-| uPreviewShare Version | Umbraco Version | Branch    |
-| --------------------- | --------------- | --------- |
-| 2.2.x                 | 18              | `main`    |
-| 1.2.x                 | 17              | `v17/dev` |
+| uPreviewShare Version | Umbraco Version | .NET | Branch    |
+| --------------------- | --------------- | ---- | --------- |
+| 3.0.x                 | 19              | 11   | `main`    |
+| 2.2.x                 | 18              | 10   | `v18/dev` |
+| 1.2.x                 | 17              | 10   | `v17/dev` |
+
+### Umbraco 19
+
+```bash
+dotnet add package uPreviewShare --version 3.0.0
+```
 
 ### Umbraco 18
 
 ```bash
-dotnet add package uPreviewShare --version 2.2.0
+dotnet add package uPreviewShare --version 2.2.1
 ```
 
 ### Umbraco 17
 
 ```bash
-dotnet add package uPreviewShare --version 1.2.0
+dotnet add package uPreviewShare --version 1.2.1
 ```
 
 The package automatically:
@@ -144,9 +151,38 @@ uPreviewShare uses Umbraco's `IPublishedContentCache` with `preview: true` to fe
 
 ## Requirements
 
-- Umbraco 17.0+
-- .NET 10.0+
+- Umbraco 19 on .NET 11 (for v3.x)
+- Umbraco 18 on .NET 10 (for v2.x)
+- Umbraco 17 on .NET 10 (for v1.x)
 - SQLite or SQL Server
+
+## Upgrading
+
+### From 2.x (Umbraco 18) to 3.x (Umbraco 19)
+
+1. Back up your database. Once Umbraco 19 has upgraded it, Umbraco 18 can no longer open it.
+2. Follow Umbraco's [upgrade guide](https://docs.umbraco.com/umbraco-cms/get-started/upgrading-and-migrating/version-specific) to move your site to Umbraco 19 and .NET 11.
+3. Update the package:
+
+   ```bash
+   dotnet add package uPreviewShare --version 3.0.0
+   ```
+
+4. Start the site. Umbraco runs its own upgrade first; uPreviewShare has no new database migrations in 3.0.0, so its tables and data are used as they are.
+
+Existing preview links, PINs, audit history and branding (global and per-page) keep working after the upgrade. No configuration changes are needed.
+
+The updated backoffice files in `App_Plugins/uPreviewShare` are copied into your project on build, replacing the 2.x files.
+
+Umbraco 19.0.0 depends on a version of `Microsoft.Bcl.Cryptography` with a known vulnerability ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg)), and NuGet shows warning NU1903 for it. This comes from Umbraco, not uPreviewShare. Until an Umbraco patch release fixes it, add the patched version to your site project:
+
+```bash
+dotnet add package Microsoft.Bcl.Cryptography --version 11.0.1
+```
+
+### From 1.x (Umbraco 17) to 2.x (Umbraco 18)
+
+Update to Umbraco 18 and install `uPreviewShare` 2.2.1. Any pending uPreviewShare migrations run automatically on startup.
 
 ## Security
 
@@ -156,10 +192,10 @@ uPreviewShare uses Umbraco's `IPublishedContentCache` with `preview: true` to fe
 - Session cookies are encrypted via ASP.NET Core Data Protection
 - Cookies are `HttpOnly`, `Secure`, `SameSite=Strict`, scoped to `/upreviewshare/`
 - Audit logging is fail-secure (access denied if logging fails)
-- All preview pages include `noindex, nofollow` meta tags
+- All preview and PIN responses, including pages rendered through your template, send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: no-referrer`, so drafts stay out of search engines and shared caches and the link isn't leaked to third-party resources
 - Soft-delete preserves audit trail for compliance
 - Proxy-aware IP detection via `X-Forwarded-For`
-- Content-Security-Policy headers on all public pages
+- Content-Security-Policy headers on uPreviewShare's own pages (PIN page, fallback preview, logos). Pages rendered through your template keep your site's own policy, so its scripts, styles and fonts still load
 
 ## Database Tables
 
