@@ -1,6 +1,5 @@
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
 
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
