@@ -61,13 +61,13 @@ dotnet add package uPreviewShare --version 3.0.0
 ### Umbraco 18
 
 ```bash
-dotnet add package uPreviewShare --version 2.2.0
+dotnet add package uPreviewShare --version 2.2.1
 ```
 
 ### Umbraco 17
 
 ```bash
-dotnet add package uPreviewShare --version 1.2.0
+dotnet add package uPreviewShare --version 1.2.1
 ```
 
 The package automatically:
@@ -182,7 +182,7 @@ dotnet add package Microsoft.Bcl.Cryptography --version 11.0.1
 
 ### From 1.x (Umbraco 17) to 2.x (Umbraco 18)
 
-Update to Umbraco 18 and install `uPreviewShare` 2.2.0. Any pending uPreviewShare migrations run automatically on startup.
+Update to Umbraco 18 and install `uPreviewShare` 2.2.1. Any pending uPreviewShare migrations run automatically on startup.
 
 ## Security
 

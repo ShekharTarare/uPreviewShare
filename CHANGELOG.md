@@ -31,6 +31,21 @@ All notable changes to uPreviewShare will be documented in this file.
 - No database migrations in this release. Upgrading from 2.x keeps existing links, PINs, audit logs and branding
 - No changes to the public preview URLs, management API routes or configuration settings
 
+## [2.2.1] - 2026-12-14
+
+### Fixed
+
+- Backoffice files are loaded with a `?v=2.2.1` query on the manifest element and every relative import, so browsers load the new files after an update instead of running cached ones
+
+### Security
+
+- Preview and PIN responses now send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: no-referrer`. Previously, pages rendered through the site's template had none of these, so a leaked link could be indexed or cached, and the link could reach third parties in the Referer header
+
+### Changed
+
+- CI now runs on this maintenance branch and fails if the version numbers in the csproj, `umbraco-package.json`, the dashboard label and the `?v=` queries disagree
+- Test site updated to Umbraco 18.4.0 and pins the patched `Microsoft.Bcl.Cryptography` 10.0.16 (GHSA-jhxf-6qff-p2jg)
+- README, CONTRIBUTING and SECURITY now cover all supported versions (3.x for Umbraco 19, 2.x for Umbraco 18, 1.x for Umbraco 17)
 ## [2.2.0] - 2026-07-06
 
 ### Added
