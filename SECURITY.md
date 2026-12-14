@@ -14,6 +14,7 @@ You should receive a response within 48 hours. We will work with you to understa
 
 | Version | Umbraco | Supported |
 | ------- | ------- | --------- |
+| 3.x     | 19      | ✅        |
 | 2.x     | 18      | ✅        |
 | 1.x     | 17      | ✅        |
 
