@@ -2,6 +2,7 @@
 
 ## Prerequisites
 
+- .NET 11 SDK installed (Umbraco 19)
 - Test site running: `dotnet run` from `tests/uPreviewShare.TestSite`
 - Login: `admin@example.com` / `SuperSecret1234!`
 - Create at least one content node with a template assigned
@@ -15,7 +16,7 @@
 | --- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---- |
 | 1.1 | Start the site fresh (delete `umbraco/Data/*.db*` first) | Logs show "uPreviewShare migration plan executed successfully"                           | ☐    |
 | 1.2 | Verify DB tables exist (use DB browser or check logs)    | `uPreviewShare_Links`, `uPreviewShare_AuditLog`, `uPreviewShare_Branding` tables created | ☐    |
-| 1.3 | Restart the site again                                   | No migration errors, "Already at" message in logs                                        | ☐    |
+| 1.3 | Restart the site again                                   | No migration errors; log shows "At add-upreviewshare-branding-nodeid-column"             | ☐    |
 
 ---
 
@@ -332,8 +333,29 @@ Test site config (`tests/uPreviewShare.TestSite/appsettings.json`) should have:
 | ---- | ------------------------------------------------------------------- | --------------------------------------------------------------------- | ---- |
 | 20.1 | Run `dotnet pack src/uPreviewShare/uPreviewShare.csproj -c Release` | `.nupkg` created in `bin/Release`                                     | ☐    |
 | 20.2 | Inspect package contents (rename to .zip)                           | Contains: `App_Plugins/`, `buildTransitive/`, `icon.png`, `README.md` | ☐    |
-| 20.3 | Install package in a fresh Umbraco 18 site                          | Migrations run, tab appears, everything works                         | ☐    |
+| 20.3 | Install package in a fresh Umbraco 19 site                          | Migrations run, tab appears, everything works                         | ☐    |
 | 20.4 | Verify App_Plugins copied to consuming project on build             | `App_Plugins/uPreviewShare/` folder appears in consuming project      | ☐    |
+
+---
+
+## 21. Upgrade from 2.x (Umbraco 18) to 3.x (Umbraco 19)
+
+Setup: run the `v2.2.0` tag (or `v18/dev`) with the .NET 10 SDK, create some data, stop the site, then start the same database with 3.x on Umbraco 19. Back up `umbraco/Data` first, because Umbraco 18 can't open the database after the upgrade.
+
+Data to create on 2.x before upgrading: a link with no expiry, a link with a future expiry, an expired link, a PIN-protected link, a few audit entries, global branding and a per-page branding override.
+
+| #     | Test                                                   | Expected Result                                                                                   | Pass |
+| ----- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ---- |
+| 21.1  | Start the 2.x database on 3.x                          | Logs show Umbraco "Upgrade completed!", then "uPreviewShare migration plan executed successfully" | ☐    |
+| 21.2  | Check the log for errors                               | No `ERR` or `FTL` entries                                                                         | ☐    |
+| 21.3  | Open each active link from 2.x                         | Returns 200 and renders the same page as on 2.x                                                   | ☐    |
+| 21.4  | Open the expired link from 2.x                         | Returns 404                                                                                       | ☐    |
+| 21.5  | Open the PIN-protected link from 2.x and enter the PIN | PIN page shown; correct PIN shows the preview                                                     | ☐    |
+| 21.6  | Open the uPreviewShare tab on the node                 | All 2.x links listed with correct status and view counts                                          | ☐    |
+| 21.7  | Open the Audit Log tab                                 | 2.x audit entries listed; link filter works                                                       | ☐    |
+| 21.8  | Open the Branding tab (global and the overridden node) | 2.x colors shown; override toggle on for the overridden node                                      | ☐    |
+| 21.9  | Create, revoke and delete a link; upload a logo        | All work without a 401 (backoffice cookie auth)                                                   | ☐    |
+| 21.10 | Restart the site                                       | No migrations run again and no errors                                                             | ☐    |
 
 ---
 
@@ -361,4 +383,5 @@ Test site config (`tests/uPreviewShare.TestSite/appsettings.json`) should have:
 | 18. Edge Cases                | 8           |        |        |
 | 19. Performance               | 3           |        |        |
 | 20. NuGet Package             | 4           |        |        |
-| **TOTAL**                     | **128**     |        |        |
+| 21. Upgrade 2.x to 3.x        | 10          |        |        |
+| **TOTAL**                     | **138**     |        |        |
