@@ -299,7 +299,7 @@ Test site config (`tests/uPreviewShare.TestSite/appsettings.json`) should have:
 | 17.8  | Send request with `X-Forwarded-For: 1.2.3.4, 5.6.7.8`                | Audit log shows `1.2.3.4` (first IP only)                                                             | ☐    |
 | 17.9  | Verify PIN is not in any API response                                | GET links endpoint shows `hasPin: true` but no PIN value                                              | ☐    |
 | 17.10 | Check cookie settings on PIN session                                 | HttpOnly, Secure, SameSite=Strict, Path=/upreviewshare/                                               | ☐    |
-| 17.11 | Check template-rendered preview and PIN page response headers        | `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private`, `Referrer-Policy: no-referrer` | ☐    |
+| 17.11 | Check template-rendered preview and PIN page response headers        | `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private`, `Referrer-Policy: strict-origin-when-cross-origin` | ☐    |
 
 ---
 
