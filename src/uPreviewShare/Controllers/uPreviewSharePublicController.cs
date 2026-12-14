@@ -65,6 +65,7 @@ public class uPreviewSharePublicController : Controller
     [HttpGet("preview")]
     public async Task<IActionResult> Preview([FromQuery] string? token, CancellationToken ct)
     {
+        ApplyPrivatePageHeaders();
         if (string.IsNullOrWhiteSpace(token)) return NotFound();
         var validationResult = await _tokenLinkService.ValidateTokenAsync(token, ct);
         if (!validationResult.IsValid) return NotFound();
@@ -135,6 +136,7 @@ public class uPreviewSharePublicController : Controller
     [HttpGet("pin")]
     public async Task<IActionResult> Pin([FromQuery] string? token, [FromQuery] string? error, CancellationToken ct)
     {
+        ApplyPrivatePageHeaders();
         if (string.IsNullOrWhiteSpace(token)) return NotFound();
         var validationResult = await _tokenLinkService.ValidateTokenAsync(token, ct);
         if (!validationResult.IsValid) return NotFound();
@@ -170,6 +172,7 @@ public class uPreviewSharePublicController : Controller
     [HttpPost("pin/verify")]
     public async Task<IActionResult> VerifyPin([FromForm] string? token, [FromForm] string? pin, CancellationToken ct)
     {
+        ApplyPrivatePageHeaders();
         if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(pin)) return NotFound();
         var validationResult = await _tokenLinkService.ValidateTokenAsync(token, ct);
         if (!validationResult.IsValid) return NotFound();
@@ -220,6 +223,18 @@ public class uPreviewSharePublicController : Controller
     }
 
     #region Private Helpers
+
+    /// <summary>
+    /// Headers for every preview/PIN response, including pages rendered through the site's own template:
+    /// keep draft content out of search engines and shared caches, and stop the token URL leaking to
+    /// third-party resources via the Referer header.
+    /// </summary>
+    private void ApplyPrivatePageHeaders()
+    {
+        Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+        Response.Headers["Cache-Control"] = "no-store, private";
+        Response.Headers["Referrer-Policy"] = "no-referrer";
+    }
 
     private static string RenderNodeContent(Umbraco.Cms.Core.Models.IContent? content, string? culture = null)
     {
