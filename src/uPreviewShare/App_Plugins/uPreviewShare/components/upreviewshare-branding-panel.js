@@ -1,6 +1,6 @@
 import { LitElement, html, css } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import { NotificationHelper } from '../notification-helper.js'
+import { NotificationHelper } from '../notification-helper.js?v=3.0.0'
 
 export class uPreviewShareBrandingPanel extends UmbElementMixin(LitElement) {
   static properties = {
@@ -439,15 +439,13 @@ export class uPreviewShareBrandingPanel extends UmbElementMixin(LitElement) {
     try {
       const formData = new FormData()
       formData.append('file', file)
-      const token = await this.authHelper.getToken()
       const baseUrl = '/umbraco/management/api/v1/upreviewshare/branding/logo'
       const url =
         this._overrideEnabled && this.nodeId
           ? `${baseUrl}?nodeKey=${this.nodeId}`
           : baseUrl
-      const response = await fetch(url, {
+      const response = await this.authHelper.makeAuthenticatedRequest(url, {
         method: 'POST',
-        headers: { Authorization: 'Bearer ' + token },
         body: formData,
       })
       if (response.ok) {
