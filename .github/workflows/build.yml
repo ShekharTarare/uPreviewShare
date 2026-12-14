@@ -2,9 +2,9 @@ name: Build & Verify
 
 on:
   push:
-    branches: [main]
+    branches: [v17/dev]
   pull_request:
-    branches: [main]
+    branches: [v17/dev]
 
 jobs:
   build:
@@ -13,6 +13,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check version numbers match
+        run: |
+          version=$(grep -oP '(?<=<Version>)[^<]+' src/uPreviewShare/uPreviewShare.csproj)
+          plugins=src/uPreviewShare/App_Plugins/uPreviewShare
+          echo "Package version: $version"
+          fail=0
+          grep -q "\"version\": \"$version\"" "$plugins/umbraco-package.json" || { echo "umbraco-package.json version does not match"; fail=1; }
+          grep -q ">v$version<" "$plugins/upreviewshare-workspace-view.js" || { echo "workspace view version label does not match"; fail=1; }
+          # Every ?v= cache-buster must equal the package version
+          bad=$(grep -rnoP '\?v=[^"'"'"']+' "$plugins" | grep -v "?v=$version\$" || true)
+          if [ -n "$bad" ]; then echo "Mismatched ?v= values:"; echo "$bad"; fail=1; fi
+          # Every relative import must carry the cache-buster
+          missing=$(grep -rnP "(from |import )'\.{1,2}/[^'?]+\.js'" "$plugins" || true)
+          if [ -n "$missing" ]; then echo "Relative imports without ?v=:"; echo "$missing"; fail=1; fi
+          exit $fail
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
