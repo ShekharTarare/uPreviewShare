@@ -10,7 +10,7 @@ All notable changes to uPreviewShare will be documented in this file.
 
 ### Security
 
-- Preview and PIN responses now send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: no-referrer`. Previously, pages rendered through the site's template had none of these, so a leaked link could be indexed or cached, and the link could reach third parties in the Referer header
+- Preview and PIN responses now send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: strict-origin-when-cross-origin`. Previously, pages rendered through the site's template had none of these, so a leaked link could be indexed or cached, and the full link (including the token) could reach third parties in the Referer header if the site used a looser referrer policy. Other sites now only ever receive the site's origin
 
 ### Changed
 

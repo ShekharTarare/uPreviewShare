@@ -227,13 +227,13 @@ public class uPreviewSharePublicController : Controller
     /// <summary>
     /// Headers for every preview/PIN response, including pages rendered through the site's own template:
     /// keep draft content out of search engines and shared caches, and stop the token URL leaking to
-    /// third-party resources via the Referer header.
+    /// third-party resources via the Referer header (other sites only ever receive the origin, so referrer-restricted API keys and CDN checks keep working).
     /// </summary>
     private void ApplyPrivatePageHeaders()
     {
         Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
         Response.Headers["Cache-Control"] = "no-store, private";
-        Response.Headers["Referrer-Policy"] = "no-referrer";
+        Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
     }
 
     private static string RenderNodeContent(Umbraco.Cms.Core.Models.IContent? content, string? culture = null)
