@@ -15,6 +15,7 @@ All notable changes to uPreviewShare will be documented in this file.
 
 ### Security
 
+- Preview and PIN responses now send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: no-referrer`. Previously, pages rendered through the site's template had none of these, so a leaked link could be indexed or cached, and the link could reach third parties in the Referer header
 - The package build pins `Microsoft.Bcl.Cryptography` 11.0.1 (GHSA-jhxf-6qff-p2jg). Umbraco 19.0.0 pulls in the vulnerable 10.0.2 transitively. The pin is not passed on to sites that install uPreviewShare; see the README for how to patch your site
 
 ### Test site

@@ -192,10 +192,10 @@ Update to Umbraco 18 and install `uPreviewShare` 2.2.0. Any pending uPreviewShar
 - Session cookies are encrypted via ASP.NET Core Data Protection
 - Cookies are `HttpOnly`, `Secure`, `SameSite=Strict`, scoped to `/upreviewshare/`
 - Audit logging is fail-secure (access denied if logging fails)
-- All preview pages include `noindex, nofollow` meta tags
+- All preview and PIN responses, including pages rendered through your template, send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: no-referrer`, so drafts stay out of search engines and shared caches and the link isn't leaked to third-party resources
 - Soft-delete preserves audit trail for compliance
 - Proxy-aware IP detection via `X-Forwarded-For`
-- Content-Security-Policy headers on all public pages
+- Content-Security-Policy headers on uPreviewShare's own pages (PIN page, fallback preview, logos). Pages rendered through your template keep your site's own policy, so its scripts, styles and fonts still load
 
 ## Database Tables
 

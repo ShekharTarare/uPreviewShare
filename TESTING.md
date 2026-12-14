@@ -287,18 +287,19 @@ Test site config (`tests/uPreviewShare.TestSite/appsettings.json`) should have:
 
 ## 17. Security Tests
 
-| #     | Test                                                                 | Expected Result                                                          | Pass |
-| ----- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---- |
-| 17.1  | Call management API without auth (e.g., curl without cookie)         | 401 Unauthorized                                                         | ☐    |
-| 17.2  | Path traversal on logo: `/upreviewshare/logo/../../appsettings.json` | 404 (path sanitized)                                                     | ☐    |
-| 17.3  | Path traversal: `/upreviewshare/logo/..%2F..%2Fappsettings.json`     | 404                                                                      | ☐    |
-| 17.4  | Check preview page response headers                                  | `Content-Security-Policy` header present                                 | ☐    |
-| 17.5  | Check PIN page response headers                                      | `Content-Security-Policy` header present                                 | ☐    |
-| 17.6  | Check SVG logo response headers                                      | `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'` | ☐    |
-| 17.7  | Send request with `X-Forwarded-For: 1.2.3.4`                         | Audit log shows `1.2.3.4` as IP                                          | ☐    |
-| 17.8  | Send request with `X-Forwarded-For: 1.2.3.4, 5.6.7.8`                | Audit log shows `1.2.3.4` (first IP only)                                | ☐    |
-| 17.9  | Verify PIN is not in any API response                                | GET links endpoint shows `hasPin: true` but no PIN value                 | ☐    |
-| 17.10 | Check cookie settings on PIN session                                 | HttpOnly, Secure, SameSite=Strict, Path=/upreviewshare/                  | ☐    |
+| #     | Test                                                                 | Expected Result                                                                                       | Pass |
+| ----- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---- |
+| 17.1  | Call management API without auth (e.g., curl without cookie)         | 401 Unauthorized                                                                                      | ☐    |
+| 17.2  | Path traversal on logo: `/upreviewshare/logo/../../appsettings.json` | 404 (path sanitized)                                                                                  | ☐    |
+| 17.3  | Path traversal: `/upreviewshare/logo/..%2F..%2Fappsettings.json`     | 404                                                                                                   | ☐    |
+| 17.4  | Check fallback preview page response headers (node without template) | `Content-Security-Policy` header present                                                              | ☐    |
+| 17.5  | Check PIN page response headers                                      | `Content-Security-Policy` header present                                                              | ☐    |
+| 17.6  | Check SVG logo response headers                                      | `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`                              | ☐    |
+| 17.7  | Send request with `X-Forwarded-For: 1.2.3.4`                         | Audit log shows `1.2.3.4` as IP                                                                       | ☐    |
+| 17.8  | Send request with `X-Forwarded-For: 1.2.3.4, 5.6.7.8`                | Audit log shows `1.2.3.4` (first IP only)                                                             | ☐    |
+| 17.9  | Verify PIN is not in any API response                                | GET links endpoint shows `hasPin: true` but no PIN value                                              | ☐    |
+| 17.10 | Check cookie settings on PIN session                                 | HttpOnly, Secure, SameSite=Strict, Path=/upreviewshare/                                               | ☐    |
+| 17.11 | Check template-rendered preview and PIN page response headers        | `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private`, `Referrer-Policy: no-referrer` | ☐    |
 
 ---
 
@@ -379,9 +380,9 @@ Data to create on 2.x before upgrading: a link with no expiry, a link with a fut
 | 14. Branding                  | 13          |        |        |
 | 15. Auto-Revocation           | 2           |        |        |
 | 16. Configuration             | 6           |        |        |
-| 17. Security                  | 10          |        |        |
+| 17. Security                  | 11          |        |        |
 | 18. Edge Cases                | 8           |        |        |
 | 19. Performance               | 3           |        |        |
 | 20. NuGet Package             | 4           |        |        |
 | 21. Upgrade 2.x to 3.x        | 10          |        |        |
-| **TOTAL**                     | **138**     |        |        |
+| **TOTAL**                     | **139**     |        |        |
