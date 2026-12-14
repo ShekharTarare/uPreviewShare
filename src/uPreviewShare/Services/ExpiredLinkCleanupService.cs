@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Umbraco.Cms.Core.Sync;
 using Umbraco.Cms.Infrastructure.BackgroundJobs;
 using Umbraco.Cms.Infrastructure.Scoping;
 using uPreviewShare.Models;
@@ -25,7 +26,13 @@ public class ExpiredLinkCleanupService : IRecurringBackgroundJob
     public TimeSpan Delay => TimeSpan.FromMinutes(1);
 
     // No-op event as the period never changes on this job
-    public event EventHandler PeriodChanged { add { } remove { } }
+    public event EventHandler? PeriodChanged { add { } remove { } }
+    // Umbraco 19 removed the interface defaults for these members. These values equal
+    // RecurringBackgroundJobBase.DefaultIgnoredDelay / DefaultServerRoles (protected), which
+    // 2.x inherited on Umbraco 18, so the job behaves the same as before.
+    public TimeSpan IgnoredDelay => TimeSpan.FromMinutes(1);
+    public event EventHandler? IgnoredDelayChanged { add { } remove { } }
+    public ServerRole[] ServerRoles { get; } = { ServerRole.Single, ServerRole.SchedulingPublisher };
 
     public ExpiredLinkCleanupService(
         IScopeProvider scopeProvider,
@@ -41,8 +48,10 @@ public class ExpiredLinkCleanupService : IRecurringBackgroundJob
         Period = TimeSpan.FromMinutes(options.Value.CleanupIntervalMinutes);
     }
 
-    public async Task RunJobAsync()
+    public async Task RunJobAsync(CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+
         var expiredCount = 0;
         var expiredTokens = new List<string>();
 

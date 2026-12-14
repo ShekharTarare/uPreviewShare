@@ -17,9 +17,18 @@ Thank you for your interest in contributing to uPreviewShare!
 
 ### Requirements
 
-- .NET 10.0 SDK
-- Umbraco 18 (`main` branch, v2.x) or Umbraco 17 (`v17/dev` branch, v1.x)
-- Visual Studio 2022 or VS Code
+- .NET 11 SDK for `main`; .NET 10 SDK for `v18/dev` and `v17/dev`
+- An IDE that supports your target .NET version, or VS Code
+
+### Branches
+
+| Branch    | Umbraco | Package version | .NET |
+| --------- | ------- | --------------- | ---- |
+| `main`    | 19      | 3.x             | 11   |
+| `v18/dev` | 18      | 2.x             | 10   |
+| `v17/dev` | 17      | 1.x             | 10   |
+
+Open pull requests against the branch for the Umbraco version you are targeting. Fixes that apply to several versions should be made on `main` first and then backported.
 
 ### Building and Running
 
@@ -58,6 +67,19 @@ Open `https://localhost:44391/umbraco` to access the backoffice.
 - Test migrations on both SQLite and SQL Server
 - Use Umbraco's migration API (no raw SQL Server-specific syntax)
 - Check `TableExists()` before creating tables
+
+## Releasing a New Version
+
+Update the version number in all of these places:
+
+- `<Version>` in `src/uPreviewShare/uPreviewShare.csproj`
+- `"version"` in `src/uPreviewShare/App_Plugins/uPreviewShare/umbraco-package.json`
+- The `?v=` query on the `element` URL in the same `umbraco-package.json`
+- The `?v=` query on every relative `import` in `App_Plugins/uPreviewShare/**/*.js`
+- The version label in `upreviewshare-workspace-view.js`
+- `CHANGELOG.md`, and the install commands and compatibility table in `README.md`
+
+The `?v=` queries make browsers download the new backoffice files after an upgrade instead of using cached copies. Every import of the same file must use the same `?v=` value, otherwise the browser loads the module twice.
 
 ## Pull Request Process
 

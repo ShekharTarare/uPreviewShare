@@ -2,6 +2,50 @@
 
 All notable changes to uPreviewShare will be documented in this file.
 
+## [3.0.0] - 2026-12-14
+
+### Changed
+
+- Upgraded to Umbraco 19 (version range `[19.0.0,20.0.0)`) and .NET 11 (`net11.0`)
+- Backoffice requests now authenticate with Umbraco 19's backoffice cookie (`credentials: 'include'`) instead of reading a bearer token from the auth context, which Umbraco 19 removed
+- Branding logo upload uses the shared authenticated request helper
+- `ExpiredLinkCleanupService` implements the Umbraco 19 `IRecurringBackgroundJob` members: `RunJobAsync(CancellationToken)`, `IgnoredDelay`, `IgnoredDelayChanged` and `ServerRoles`. They use Umbraco's defaults, so the job's schedule and server roles are unchanged from 2.x
+- Workspace view version label updated to v3.0.0
+- Backoffice files are loaded with a `?v=3.0.0` query, so browsers pick up the new files after upgrading instead of running cached 2.x code
+
+### Security
+
+- Preview and PIN responses now send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: strict-origin-when-cross-origin`. Previously, pages rendered through the site's template had none of these, so a leaked link could be indexed or cached, and the full link (including the token) could reach third parties in the Referer header if the site used a looser referrer policy. Other sites now only ever receive the site's origin
+- The package build pins `Microsoft.Bcl.Cryptography` 11.0.1 (GHSA-jhxf-6qff-p2jg). Umbraco 19.0.0 pulls in the vulnerable 10.0.2 transitively. The pin is not passed on to sites that install uPreviewShare; see the README for how to patch your site
+
+### Test site
+
+- Updated to Umbraco 19.0.0 and .NET 11
+- Removed the deprecated `Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation` package and `AddRazorRuntimeCompilation()`; views now compile at build time
+- Disabled static web asset compression to work around a .NET 11 SDK build failure with `Umbraco.Cms.StaticAssets` 19.0.0
+
+### Notes
+
+- The `main` branch now targets Umbraco 19
+- For Umbraco 18, use the `v18/dev` branch (version 2.x); for Umbraco 17, use `v17/dev` (version 1.x)
+- No database migrations in this release. Upgrading from 2.x keeps existing links, PINs, audit logs and branding
+- No changes to the public preview URLs, management API routes or configuration settings
+
+## [2.2.1] - 2026-12-14
+
+### Fixed
+
+- Backoffice files are loaded with a `?v=2.2.1` query on the manifest element and every relative import, so browsers load the new files after an update instead of running cached ones
+
+### Security
+
+- Preview and PIN responses now send `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private` and `Referrer-Policy: strict-origin-when-cross-origin`. Previously, pages rendered through the site's template had none of these, so a leaked link could be indexed or cached, and the full link (including the token) could reach third parties in the Referer header if the site used a looser referrer policy. Other sites now only ever receive the site's origin
+
+### Changed
+
+- CI now runs on this maintenance branch and fails if the version numbers in the csproj, `umbraco-package.json`, the dashboard label and the `?v=` queries disagree
+- Test site updated to Umbraco 18.4.0 and pins the patched `Microsoft.Bcl.Cryptography` 10.0.16 (GHSA-jhxf-6qff-p2jg)
+- README, CONTRIBUTING and SECURITY now cover all supported versions (3.x for Umbraco 19, 2.x for Umbraco 18, 1.x for Umbraco 17)
 ## [2.2.0] - 2026-07-06
 
 ### Added

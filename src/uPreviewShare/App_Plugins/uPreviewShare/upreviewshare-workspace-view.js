@@ -1,12 +1,12 @@
 import { LitElement, html, css } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
 import { UMB_DOCUMENT_WORKSPACE_CONTEXT } from '@umbraco-cms/backoffice/document'
-import { AuthenticationHelper } from './auth-helper.js'
-import { NotificationHelper } from './notification-helper.js'
-import './components/upreviewshare-link-list.js'
-import './components/upreviewshare-audit-panel.js'
-import './components/upreviewshare-branding-panel.js'
-import './components/upreviewshare-create-dialog.js'
+import { AuthenticationHelper } from './auth-helper.js?v=3.0.0'
+import { NotificationHelper } from './notification-helper.js?v=3.0.0'
+import './components/upreviewshare-link-list.js?v=3.0.0'
+import './components/upreviewshare-audit-panel.js?v=3.0.0'
+import './components/upreviewshare-branding-panel.js?v=3.0.0'
+import './components/upreviewshare-create-dialog.js?v=3.0.0'
 
 export class uPreviewShareWorkspaceView extends UmbElementMixin(LitElement) {
   static properties = {
@@ -270,7 +270,7 @@ export class uPreviewShareWorkspaceView extends UmbElementMixin(LitElement) {
               uPreviewShare
               <span
                 style="font-size:0.6em;font-weight:400;opacity:0.7;vertical-align:middle;"
-                >v2.2.0</span
+                >v3.0.0</span
               >
             </div>
             <div class="header-subtitle">
