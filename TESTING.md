@@ -83,6 +83,7 @@
 | 6.1 | Create content node with no template, create a link                | Preview shows property-dump renderer with h1 title      | ☐    |
 | 6.2 | Add HTML content to a property (e.g., `<script>alert(1)</script>`) | HTML is escaped/encoded, no script execution (XSS safe) | ☐    |
 | 6.3 | Check CSP header on fallback page                                  | `Content-Security-Policy` header present in response    | ☐    |
+| 6.4 | Node whose template exists but its `.cshtml` file is missing      | Preview uses the fallback renderer (no blank page); warning logged | â˜    |
 
 ---
 
@@ -369,7 +370,7 @@ Data to create on 2.x before upgrading: a link with no expiry, a link with a fut
 | 3. Link Creation (Happy)      | 7           |        |        |
 | 4. Link Creation (Validation) | 8           |        |        |
 | 5. Preview (Template)         | 7           |        |        |
-| 6. Preview (Fallback)         | 3           |        |        |
+| 6. Preview (Fallback)         | 4           |        |        |
 | 7. Preview (Errors)           | 6           |        |        |
 | 8. PIN Protection             | 10          |        |        |
 | 9. Max Views                  | 5           |        |        |
@@ -385,4 +386,4 @@ Data to create on 2.x before upgrading: a link with no expiry, a link with a fut
 | 19. Performance               | 3           |        |        |
 | 20. NuGet Package             | 4           |        |        |
 | 21. Upgrade 2.x to 3.x        | 10          |        |        |
-| **TOTAL**                     | **139**     |        |        |
+| **TOTAL**                     | **140**     |        |        |

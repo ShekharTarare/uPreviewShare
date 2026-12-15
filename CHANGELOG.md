@@ -2,6 +2,16 @@
 
 All notable changes to uPreviewShare will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Preview of a page whose template exists in Umbraco but whose `.cshtml` view file is missing (deleted or not deployed) now falls back to the built-in property renderer and logs a warning. Previously it returned a blank page showing only the preview bar
+
+### Changed
+
+- CI: workflows use the Node 24 versions of their actions (`checkout@v7`, `setup-dotnet@v6`, `upload-artifact@v7`, `action-gh-release@v3`); Node 20 actions are deprecated on GitHub runners
+
 ## [3.0.0] - 2026-12-14
 
 ### Changed
