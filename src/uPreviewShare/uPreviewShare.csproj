@@ -11,7 +11,7 @@
   <PropertyGroup>
     <PackageId>uPreviewShare</PackageId>
     <Title>uPreviewShare for Umbraco</Title>
-    <Description>A Bellissima-native package for Umbraco that enables content editors to securely share unpublished draft nodes with external stakeholders via time-limited, view-capped, and PIN-protected links. Version 2.x supports Umbraco 18; version 1.x supports Umbraco 17.</Description>
+    <Description>A Bellissima-native package for Umbraco that enables content editors to securely share unpublished draft nodes with external stakeholders via time-limited, view-capped, and PIN-protected links. Version 3.x supports Umbraco 19; version 2.x supports Umbraco 18; version 1.x supports Umbraco 17.</Description>
     <PackageTags>umbraco;umbraco-marketplace;umbraco-package;preview-share;preview;sharing</PackageTags>
     <Authors>Shekhar Tarare</Authors>
     <Company>Shekhar Tarare</Company>
