@@ -55,19 +55,19 @@ Securely share unpublished draft content with external stakeholders — clients,
 ### Umbraco 19
 
 ```bash
-dotnet add package uPreviewShare --version 3.0.0
+dotnet add package uPreviewShare --version 3.0.1
 ```
 
 ### Umbraco 18
 
 ```bash
-dotnet add package uPreviewShare --version 2.2.1
+dotnet add package uPreviewShare --version 2.2.2
 ```
 
 ### Umbraco 17
 
 ```bash
-dotnet add package uPreviewShare --version 1.2.1
+dotnet add package uPreviewShare --version 1.2.2
 ```
 
 The package automatically:
@@ -165,7 +165,7 @@ uPreviewShare uses Umbraco's `IPublishedContentCache` with `preview: true` to fe
 3. Update the package:
 
    ```bash
-   dotnet add package uPreviewShare --version 3.0.0
+   dotnet add package uPreviewShare --version 3.0.1
    ```
 
 4. Start the site. Umbraco runs its own upgrade first; uPreviewShare has no new database migrations in 3.0.0, so its tables and data are used as they are.
@@ -182,7 +182,7 @@ dotnet add package Microsoft.Bcl.Cryptography --version 11.0.1
 
 ### From 1.x (Umbraco 17) to 2.x (Umbraco 18)
 
-Update to Umbraco 18 and install `uPreviewShare` 2.2.1. Any pending uPreviewShare migrations run automatically on startup.
+Update to Umbraco 18 and install `uPreviewShare` 2.2.2. Any pending uPreviewShare migrations run automatically on startup.
 
 ## Security
 
