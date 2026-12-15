@@ -2,7 +2,7 @@
 
 All notable changes to uPreviewShare will be documented in this file.
 
-## [Unreleased]
+## [3.0.1] - 2026-12-15
 
 ### Fixed
 
