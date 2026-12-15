@@ -1,6 +1,6 @@
 import { LitElement, html, css } from '@umbraco-cms/backoffice/external/lit'
 import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api'
-import { NotificationHelper } from '../notification-helper.js?v=1.2.1'
+import { NotificationHelper } from '../notification-helper.js?v=1.2.2'
 
 export class uPreviewShareLinkList extends UmbElementMixin(LitElement) {
   static properties = {
