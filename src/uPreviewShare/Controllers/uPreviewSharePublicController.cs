@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -31,6 +32,7 @@ public class uPreviewSharePublicController : Controller
     private readonly IHostEnvironment _hostEnvironment;
     private readonly IUmbracoContextAccessor _umbracoContextAccessor;
     private readonly IVariationContextAccessor _variationContextAccessor;
+    private readonly ICompositeViewEngine _viewEngine;
 
     private const string SessionCookieName = "uPreviewShare.Session";
     private const string CookiePurpose = "uPreviewShare.SessionCookie.v1";
@@ -46,6 +48,7 @@ public class uPreviewSharePublicController : Controller
         IHostEnvironment hostEnvironment,
         IUmbracoContextAccessor umbracoContextAccessor,
         IVariationContextAccessor variationContextAccessor,
+        ICompositeViewEngine viewEngine,
         IOptions<uPreviewShareOptions> options,
         ILogger<uPreviewSharePublicController> logger)
     {
@@ -58,6 +61,7 @@ public class uPreviewSharePublicController : Controller
         _hostEnvironment = hostEnvironment;
         _umbracoContextAccessor = umbracoContextAccessor;
         _variationContextAccessor = variationContextAccessor;
+        _viewEngine = viewEngine;
         _sessionDuration = TimeSpan.FromMinutes(options.Value.SessionDurationMinutes);
         _logger = logger;
     }
@@ -103,7 +107,7 @@ public class uPreviewSharePublicController : Controller
             if (draftContent != null && draftContent.TemplateId > 0)
             {
                 var templateAlias = draftContent.GetTemplateAlias();
-                if (!string.IsNullOrEmpty(templateAlias))
+                if (!string.IsNullOrEmpty(templateAlias) && TemplateViewExists(templateAlias))
                 {
                     HttpContext.Items["uPreviewShare.IsPreview"] = true;
                     HttpContext.Items["uPreviewShare.IsDraft"] = !content.Published || content.Edited;
@@ -223,6 +227,18 @@ public class uPreviewSharePublicController : Controller
     }
 
     #region Private Helpers
+
+    /// <summary>
+    /// Checks that the template's view file can be found before rendering through it. A template can exist in
+    /// Umbraco while its .cshtml is missing (deleted or not deployed); rendering it would fail and the preview
+    /// would show a blank page with only the preview bar. In that case the built-in property renderer is used.
+    /// </summary>
+    private bool TemplateViewExists(string templateAlias)
+    {
+        if (_viewEngine.FindView(ControllerContext, templateAlias, isMainPage: true).Success) return true;
+        _logger.LogWarning("Template view '{TemplateAlias}' was not found. Rendering the preview with the built-in property renderer instead.", templateAlias);
+        return false;
+    }
 
     /// <summary>
     /// Headers for every preview/PIN response, including pages rendered through the site's own template:

@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check version numbers match
         run: |
@@ -29,7 +29,7 @@ jobs:
           if [ -n "$missing" ]; then echo "Relative imports without ?v=:"; echo "$missing"; fail=1; fi
           exit $fail
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -43,7 +43,7 @@ jobs:
         run: dotnet pack src/uPreviewShare/uPreviewShare.csproj --configuration Release --no-build --output ./nupkg
 
       - name: Upload NuGet artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nuget-package
           path: ./nupkg/*.nupkg

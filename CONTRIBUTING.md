@@ -81,6 +81,14 @@ Update the version number in all of these places:
 
 The `?v=` queries make browsers download the new backoffice files after an upgrade instead of using cached copies. Every import of the same file must use the same `?v=` value, otherwise the browser loads the module twice.
 
+### Publishing to NuGet
+
+Packages are published with NuGet [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing), so there is no API key to store or renew. The `publish.yml` workflow on `main` handles every version line:
+
+1. Merge the release PR, then tag the merge commit (for example `v2.2.1` on `v18/dev`) and push the tag.
+2. Create the GitHub Release from that tag. Releases for `main` publish automatically.
+3. For a `v18/dev` or `v17/dev` release, go to **Actions → Publish to NuGet → Run workflow** on `main` and enter the tag. The workflow checks out the tag, builds it with the .NET SDK it targets, checks the csproj version matches the tag, pushes to NuGet and attaches the `.nupkg` to the release.
+
 ## Pull Request Process
 
 1. Ensure code builds without errors: `dotnet build uPreviewShare.slnx`
