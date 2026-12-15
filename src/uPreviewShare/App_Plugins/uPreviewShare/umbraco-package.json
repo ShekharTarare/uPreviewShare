@@ -1,12 +1,12 @@
 {
   "name": "uPreviewShare",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "extensions": [
     {
       "type": "workspaceView",
       "name": "uPreviewShare Workspace View",
       "alias": "uPreviewShare.WorkspaceView",
-      "element": "/App_Plugins/uPreviewShare/upreviewshare-workspace-view.js?v=3.0.0",
+      "element": "/App_Plugins/uPreviewShare/upreviewshare-workspace-view.js?v=3.0.1",
       "weight": 150,
       "meta": {
         "label": "uPreviewShare",
