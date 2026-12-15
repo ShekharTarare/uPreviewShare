@@ -2,6 +2,18 @@
 
 All notable changes to uPreviewShare will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Preview of a page whose template exists in Umbraco but whose `.cshtml` view file is missing (deleted or not deployed) now falls back to the built-in property renderer and logs a warning. Previously it returned a blank page showing only the preview bar
+
+### Changed
+
+- NuGet package description now lists all supported versions (3.x for Umbraco 19, 2.x for Umbraco 18, 1.x for Umbraco 17)
+- CI: removed the old `publish.yml` from this branch. Releases for every version are published by the "Publish to NuGet" workflow on `main` (NuGet Trusted Publishing)
+- CI: `build.yml` uses the Node 24 versions of its actions (`checkout@v7`, `setup-dotnet@v6`, `upload-artifact@v7`)
+
 ## [1.2.1] - 2026-12-14
 
 ### Fixed
